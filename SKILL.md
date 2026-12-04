@@ -28,7 +28,7 @@ description: 【仅限 WorkBuddy 指派的子 agent 使用】当用户要给 Wor
 ### 第 1 步：解析
 
 ```bash
-node "C:/Users/Administrator/.workbuddy/tools/wbmodel.mjs" resolve --want="<用户原话里的模型名>"
+node "$HOME/.workbuddy/tools/wbmodel.mjs" resolve --want="<用户原话里的模型名>"
 ```
 
 `--want` 用**用户的原话**，不要自己先规范化（"kimi-3"、"Kimi K3"、"kimi-k3.1-pro" 原样传进去）。
@@ -53,7 +53,7 @@ node "C:/Users/Administrator/.workbuddy/tools/wbmodel.mjs" resolve --want="<用�
 ### 第 3 步：校验（派完立刻做，不要等）
 
 ```bash
-node "C:/Users/Administrator/.workbuddy/tools/wbmodel.mjs" check --expect=<下发id> --session=<子agent id 的前 8 位>
+node "$HOME/.workbuddy/tools/wbmodel.mjs" check --expect=<下发id> --session=<子agent id 的前 8 位>
 ```
 
 `--session` 优先用 Agent 工具返回的 agent id 前 8 位（如返回 `agent-18a9d252-...`，就传 `--session=18a9d252`）。同会话里可能同时跑多个子 agent，不指定 session 会有拿错对象的可能；只有确认只有一个在跑时才用 `--latest`。
@@ -97,7 +97,7 @@ node "C:/Users/Administrator/.workbuddy/tools/wbmodel.mjs" check --expect=<下�
 
 > 下面这些路径都是**本机 WorkBuddy 专用**（用户级 `~/.workbuddy/` 与客户端安装目录）。换到其他智能体或别的机器上全部失效，这也是本技能不适用于其他智能体的根本原因。
 
-- 工具：`C:/Users/Administrator/.workbuddy/tools/wbmodel.mjs`（零依赖 node，用户级持久）
-- 台账：`C:/Users/Administrator/.workbuddy/tools/.wbmodel-state.json`（`check` 自动写，可手工修正误记录）
-- 模型目录来源：`E:/Program Files/WorkBuddy/resources/app.asar.unpacked/node_modules/@genie/agent-harness/cli/product.json`（客户端升级后目录可能变，脚本会自动重读，无需维护）
+- 工具：`~/.workbuddy/tools/wbmodel.mjs`（零依赖 node，用户级持久）
+- 台账：`~/.workbuddy/tools/.wbmodel-state.json`（`check` 自动写，可手工修正误记录）
+- 模型目录来源：`<WorkBuddy 安装目录>/resources/app.asar.unpacked/node_modules/@genie/agent-harness/cli/product.json`（客户端升级后目录可能变，脚本会自动重读，无需维护）
 - 若客户端升级导致目录路径变化，`resolve` 会报"模型目录里没有任何条目"——此时更新 `CATALOG_PATHS` 常量即可。
