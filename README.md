@@ -6,6 +6,7 @@
   <img alt="agent skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-a371f7?style=flat-square&labelColor=161b22">
   <img alt="platform" src="https://img.shields.io/badge/platform-WorkBuddy-58a6ff?style=flat-square&labelColor=161b22">
   <img alt="runtime" src="https://img.shields.io/badge/runtime-Node%20零依赖-3fb950?style=flat-square&labelColor=161b22">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square&labelColor=161b22">
 </p>
 
 <p align="center">
@@ -99,4 +100,9 @@ git clone https://github.com/jytowels/subagent-model-router.git ~/.workbuddy/ski
 | 文件 | 内容 |
 |---|---|
 | `SKILL.md` | 技能主文件：适用范围、铁律、四步流程、话术对照、排障 |
+| `LICENSE` | MIT |
 | `assets/readme/hero.svg` | 本页头图，可编辑的纯 SVG |
+
+## 许可
+
+[MIT](LICENSE) —— 随便用、随便改、随便再发布，保留版权声明即可；作者不提供任何担保。
